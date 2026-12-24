@@ -1,4 +1,6 @@
 # Eval cases. build_gold.py runs each gold_sql against the database and writes cases_gold.yaml.
+#   rubric_notes: what the answer must contain, and what costs points.
+#   background: context for the judge. An answer never loses points for leaving it out.
 
 # --------------------------------------------------------------------------- single lookups
 
@@ -33,7 +35,7 @@
   tier: "single"
   question: "What part is callout 5 on the DRAIN PUMP & HOSES diagram for my Calden CWF219ANB/XAA washer?"
   expected_behavior: "answer"
-  rubric_notes: "Every Calden diagram numbers its callouts from 1, so callout 5 on another diagram is a different part."
+  background: "Every Calden diagram numbers its callouts from 1, so callout 5 on another diagram is a different part."
   gold_sql: |
     SELECT p.part_number, p.description,
            h.callout_number, d.id AS diagram_id, d.title AS diagram_title,
@@ -61,7 +63,7 @@
   tier: "single"
   question: "On the tub and motor diagram for my Calden CWF219ANB/XAA washer, what is callout 3-2?"
   expected_behavior: "answer"
-  rubric_notes: "Callout labels can carry a suffix: 3-2 is a different part from 3 (the drive motor, CD91-27622K)."
+  background: "Callout labels can carry a suffix: 3-2 is a different part from 3 (the drive motor, CD91-27622K)."
   gold_sql: |
     SELECT p.part_number, p.description,
            h.callout_number, d.id AS diagram_id, d.title AS diagram_title,

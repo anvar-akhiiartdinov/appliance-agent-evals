@@ -30,7 +30,7 @@ FIND_MODEL = {
             "model_number": {
                 "type": "string",
                 "description": (
-                    "Model number exactly as the user gave it, e.g. 'NVW4510SW0'. "
+                    "Model number exactly as the user gave it, e.g. 'ABC1234XY0'. "
                     "Case and dashes are normalized by the tool."
                 ),
             },

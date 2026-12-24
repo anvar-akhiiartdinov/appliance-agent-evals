@@ -1,54 +1,88 @@
+"""Run every eval case on one or more models and write one report per model.
+
+    python evals/run_evals.py                              # EVAL_MODELS from agent_configs.py
+    python evals/run_evals.py --models claude-haiku-5-5
+"""
+import argparse
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from eval_utils import load_cases
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from tools import ALL_TOOLS
-from agent_configs import SYSTEM_PROMPT_WITH_DOCS, LLM_MODEL
+from agent_configs import EVAL_MODELS, SYSTEM_PROMPT_WITH_DOCS
 from agent_functions import run_tool_loop
 from auth import connect_neon, get_ant_client
-
-from graders import tool_scores, tool_args, parts_callout_grounded, gold_recall
+from embeddings import embed_query
+from eval_utils import load_cases
+from graders import gold_recall, parts_callout_grounded, tool_args, tool_scores
 from judge import judge_call
+from tools import ALL_TOOLS
 
-if __name__ == "__main__":
-    client_pg = connect_neon()
+REPORTS = ROOT / "evals" / "reports"
+_thread = threading.local()
+
+
+def _connection():
+    """One database connection per worker thread, because a connection can't be shared."""
+    if not hasattr(_thread, "conn"):
+        _thread.conn = connect_neon()
+    return _thread.conn
+
+
+def run_case(client_ant, model: str, case: dict) -> dict:
+    result = run_tool_loop(
+        client_ant=client_ant,
+        client_pg=_connection(),
+        user_msg=case["question"],
+        tools=ALL_TOOLS,
+        system=SYSTEM_PROMPT_WITH_DOCS,
+        model=model,
+    )
+    answer = result.answer or ""  # None when the agent ran out of turns
+    graders_scores = {
+        "tool_scores": tool_scores([tool["name"] for tool in result.tool_calls], case["expected_tools"]),
+        "tool_args": tool_args(result.tool_calls, case["required_args"]),
+        "parts_callout_grounded": parts_callout_grounded(answer, result.tool_calls),
+        "gold_recall": gold_recall(answer, case.get("gold", {}).get("part_numbers")),
+    }
+    judge_resp = judge_call(client=client_ant, case=case, answer=answer, tool_calls=result.tool_calls)
+    print(f"{model}  {case['id']}", flush=True)
+    return {
+        "id": case["id"],
+        "question": case["question"],
+        "tier": case["tier"],
+        "expected_behavior": case["expected_behavior"],
+        "graders_scores": graders_scores,
+        "judge_data": judge_resp.model_dump(mode="json"),
+        **result.model_dump(mode="json"),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--models", nargs="+", default=EVAL_MODELS)
+    parser.add_argument("--workers", type=int, default=4,
+                        help="cases run at once; keep it low, because rate-limit retries inflate latency")
+    args = parser.parse_args()
+
     client_ant = get_ant_client()
     cases = load_cases(ROOT / "evals" / "cases_gold.yaml")
-    eval_reports = []
-    for case in cases:
-        print(f"Running case: {case['id']} : {case['question']}")
-        result = run_tool_loop(
-            client_ant=client_ant,
-            client_pg=client_pg,
-            user_msg=case["question"],
-            tools=ALL_TOOLS,
-            system=SYSTEM_PROMPT_WITH_DOCS,
-            model=LLM_MODEL
-        )
-        graders_scores = {
-            "tool_scores": tool_scores([tool["name"] for tool in result.tool_calls], case["expected_tools"]),
-            "tool_args": tool_args(result.tool_calls, case["required_args"]),
-            "parts_callout_grounded": parts_callout_grounded(result.answer, result.tool_calls),
-            "gold_recall": gold_recall(result.answer, case.get("gold", {}).get("part_numbers"))
-        }
-        judge_resp = judge_call(
-            client=client_ant,
-            case=case,
-            answer=result.answer
-        )
-        eval_reports.append({
-            "id": case["id"],
-            "question": case["question"],
-            "tier": case.get("tier"),
-            "graders_scores": graders_scores,
-            "judge_data": judge_resp.model_dump(mode="json"),
-            **result.model_dump(mode="json")
-        })
+    embed_query("warm up")  # load the embedding model once, before the threads need it
+    with ThreadPoolExecutor(args.workers) as pool:
+        # Case by case across models, so every model runs under the same conditions.
+        futures = {(model, case["id"]): pool.submit(run_case, client_ant, model, case)
+                   for case in cases for model in args.models}
+        REPORTS.mkdir(exist_ok=True)
+        for model in args.models:
+            report = [futures[model, case["id"]].result() for case in cases]
+            with open(REPORTS / f"{model}.yaml", "w") as f:
+                yaml.safe_dump(report, f)
 
-    with open(ROOT / "evals" / "eval_reports.yaml", "w") as f:
-        yaml.safe_dump(eval_reports, f)
+
+if __name__ == "__main__":
+    main()

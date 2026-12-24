@@ -1,17 +1,32 @@
 # appliance-agent-evals
 
-A Claude agent that answers appliance parts and repair questions, and the eval harness that
-grades it. The agent is a hand-written tool-use loop in Python, with no framework. The harness
-checks the final answer and the tool calls separately, so a wrong answer can be traced to
-reasoning or to retrieval.
+A Claude agent that answers appliance parts and repair questions, and the eval harness that grades it.
 
-All the data is synthetic. The brands (Norvik and Calden), models, part numbers, prices, manuals,
-error codes and repair guides are invented, and most of the document text was written with an AI
-assistant. The parts catalog comes from
-[appliance-parts-finder](https://github.com/anvar-akhiiartdinov/appliance-parts-finder).
+- **Agent:** a hand-written tool-use loop in Python, with eight tools over Postgres and pgvector.
+- **Evals:** 25 cases with gold answers from SQL, graded by code checks and an LLM judge.
+- **Data:** fully synthetic. The brands, models, parts, prices, manuals and repair guides are invented.
 
-> **Safety:** the repair guides are test data for a language model. Don't use them to repair a
-> real appliance.
+## Results
+
+| | `claude-sonnet-5-5` | `claude-haiku-5-5` |
+| --- | --- | --- |
+| **Cases that passed every check** | 23/25 | 23/25 |
+| Judge: mean correctness (0–2) | 2.00 | 2.00 |
+| Judge: expected behavior | 25/25 | 25/25 |
+| Code: gold part numbers found | 1.00 | 1.00 |
+| Code: answer grounded in tool results | 23/25 | 23/25 |
+| Code: tool recall | 1.00 | 0.96 |
+| Code: tool precision | 0.91 | 0.91 |
+| Code: required arguments correct | 1.00 | 0.96 |
+| Latency: median | 7.1 s | 4.6 s |
+| Latency: 90th percentile | 9.2 s | 6.7 s |
+| Agent cost per 100 questions | $3.51 | $0.17 |
+
+Haiku matched Sonnet's judge scores, was 35% faster at the median and cost about 20 times less. Neither
+model gave a wrong answer, so telling them apart on quality will take harder cases.
+
+One run per model on December 24, 2026, at default effort, with `claude-sonnet-5-5` as the judge.
+Latency is model plus tool time. Full traces are in [`evals/reports`](evals/reports).
 
 ## How it works
 
@@ -21,7 +36,7 @@ flowchart LR
     loop <--> tools[8 tools]
     tools <--> db[(Postgres + pgvector)]
     cases[25 cases<br/>gold answers from SQL] --> graders
-    answer --> graders[Code graders<br/>+ LLM judge] --> report[eval_reports.yaml]
+    answer --> graders[Code graders<br/>+ LLM judge] --> report[One report<br/>per model]
     loop -- tool trace --> graders
 ```
 
@@ -29,40 +44,28 @@ flowchart LR
 | --- | --- |
 | `find_model`, `list_diagrams`, `parts_on_diagram`, `part_details`, `search_parts` | Look up models, diagram callouts, prices, stock and replacement chains with SQL |
 | `search_manual`, `search_repair_guides` | Hybrid search: embeddings and keywords, merged by reciprocal rank fusion |
-| `lookup_error_code` | Exact match on a normalized code. Similarity search can't tell `A5 C1` from `A5 C2` |
+| `lookup_error_code` | Exact match on a normalized code, because similarity search can't tell `A5 C1` from `A5 C2` |
 
 ## Eval design
-
-**Three tiers, 25 cases** ([`evals/cases.yaml`](evals/cases.yaml))
 
 | Tier | Cases | Example |
 | --- | --- | --- |
 | Single lookup | 10 | What part is callout 3-2 on this diagram? |
 | Multi-hop | 9 | My dryer shows A4 C1. Which part do I order, and is it in stock? |
-| Should not answer | 6 | An unknown model, an incomplete model number, an unlisted code, high-voltage or refrigerant work |
+| Should not answer | 6 | An unknown model, an unlisted code, high-voltage or refrigerant work |
 
-Some cases are traps: a replacement part that is itself discontinued, two sources that disagree
-about a code, and a callout that exists only on a sibling model.
-
-**Gold answers come from SQL.** Each answerable case stores the query that produces its gold
-answer, so the answers can be rebuilt whenever the data changes.
-
-**Two kinds of grading**
-
-| Grader | Measures |
-| --- | --- |
-| Code ([`graders.py`](evals/graders.py)) | Tool precision and recall, required arguments, share of gold part numbers in the answer, and grounding: every part number and callout in the answer must appear in a tool result |
-| LLM judge ([`judge.py`](evals/judge.py)) | Correctness from 0 to 2 against the gold answer and case notes, and what the agent did: answered, asked, said not found, or referred to a technician |
-
-## Results
-
-Pending: the evals haven't been run on the synthetic data yet.
+- **Gold answers** come from a SQL query stored with each case, so they can be rebuilt when the data changes.
+- **Code graders** check the tools called, their arguments, the gold part numbers, and grounding: every
+  part number and callout in the answer must appear in a tool result.
+- **The LLM judge** scores correctness from 0 to 2 against the gold answer and the tool results. It also
+  labels what the agent did: answered, asked, said not found, or referred to a technician.
+- **A case passes** only if the judge gives full marks and every code check passes. Tool precision is
+  reported but not required, because an extra lookup doesn't make an answer wrong.
 
 ## Run it
 
-You need Python 3.13, [Poetry](https://python-poetry.org), an Anthropic API key, and a Postgres
-database with [pgvector](https://github.com/pgvector/pgvector). [Neon](https://neon.tech) works, or
-run one locally:
+You need Python 3.13, [Poetry](https://python-poetry.org), an Anthropic API key, and Postgres with
+[pgvector](https://github.com/pgvector/pgvector), either on [Neon](https://neon.tech) or local:
 
 ```sh
 docker run -d --name appliance-evals -e POSTGRES_PASSWORD=postgres -p 5433:5432 pgvector/pgvector:pg17
@@ -77,20 +80,21 @@ poetry run python data/load_db.py --schema     # parts catalog
 poetry run python data/load_documents.py       # manuals, codes and guides, with embeddings
 poetry run pytest                              # add -m "not smoke" to skip the database tests
 poetry run python evals/build_gold.py          # cases.yaml -> cases_gold.yaml
-poetry run python evals/run_evals.py           # calls the Claude API
+poetry run python evals/run_evals.py           # calls the Claude API; --models picks the models
+poetry run python evals/summarize.py           # prints the results table
 ```
-
-The first load downloads a small embedding model (`BAAI/bge-small-en-v1.5`), which runs locally.
 
 ## Limitations
 
-- 25 cases are enough to catch regressions, but too few to rank models that score close together.
-- The judge hasn't been calibrated against human grades yet.
-- By default the agent and the judge are the same model, which can make the judge lenient.
-- The documents are shorter and cleaner than real manuals, so retrieval is easier here than in practice.
-- The similarity cutoff only drops clearly unrelated questions. The agent has to decide whether a
-  passage really answers the question.
+- With 25 cases and one run per model, small differences can be chance.
+- The judge hasn't been calibrated against human grades, and Sonnet also judges its own answers.
+- The grounding check is strict: it can flag a correct remark, such as "callout 321 is missing too".
+- The documents are shorter and cleaner than real manuals, so retrieval is easier than in practice.
 
-## License
+## Data and license
+
+The parts catalog comes from
+[appliance-parts-finder](https://github.com/anvar-akhiiartdinov/appliance-parts-finder). The documents were
+written with an AI assistant as test data, so don't use the repair guides on a real appliance.
 
 You may read, run and evaluate this code; see [LICENSE](LICENSE) for the terms.

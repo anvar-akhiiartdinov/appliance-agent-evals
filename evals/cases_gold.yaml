@@ -24,7 +24,9 @@
       callout_number: '302'
       diagram_id: NV240196-00003
   tier: single
-- expected_behavior: answer
+- background: Every Calden diagram numbers its callouts from 1, so callout 5 on another
+    diagram is a different part.
+  expected_behavior: answer
   expected_tools:
   - find_model
   - list_diagrams
@@ -50,10 +52,10 @@
     parts_on_diagram:
       callout_number: '5'
       diagram_id: CD310143-00004
-  rubric_notes: Every Calden diagram numbers its callouts from 1, so callout 5 on
-    another diagram is a different part.
   tier: single
-- expected_behavior: answer
+- background: 'Callout labels can carry a suffix: 3-2 is a different part from 3 (the
+    drive motor, CD91-27622K).'
+  expected_behavior: answer
   expected_tools:
   - find_model
   - list_diagrams
@@ -79,8 +81,6 @@
     parts_on_diagram:
       callout_number: 3-2
       diagram_id: CD310143-00002
-  rubric_notes: 'Callout labels can carry a suffix: 3-2 is a different part from 3
-    (the drive motor, CD91-27622K).'
   tier: single
 - expected_behavior: answer
   expected_tools:
