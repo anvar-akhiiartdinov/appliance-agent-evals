@@ -1,0 +1,65 @@
+kind: manual
+title: "Norvik NDW3300 Dishwasher Owner's Manual (NM-3300-A)"
+brand: Norvik
+appliance_type: dishwasher
+models: [NDW3300WH0]
+url: https://example.com/manuals/norvik-ndw3300.pdf
+chunks:
+  - section: Loading the racks
+    page: 8
+    text: |-
+      Put plates in the lower rack facing the centre, and cups and bowls in the upper rack at an angle so that water runs off. Before you start, spin both spray arms by hand to be sure nothing blocks them.
+  - section: Detergent
+    page: 10
+    text: |-
+      Tablets work best. Place one dry tablet in the dispenser, not loose in the tub. Store them somewhere cool and dry; a tablet that has gone soft will not dissolve properly.
+  - section: Rinse aid
+    page: 10
+    text: |-
+      Fill the rinse aid cup until the window turns dark, about once a month. Rinse aid helps water slide off, so glasses dry without spots.
+  - section: Cleaning the filter
+    page: 15
+    text: |-
+      Clean the filter assembly every two weeks. Take out the lower rack, turn the cylinder a quarter turn to the left, and lift it out with the flat screen below it. Rinse both under warm water with a soft brush. Refit them and turn the cylinder until it locks; a loose filter lets food reach the pumps.
+  - section: Cleaning the spray arms
+    page: 16
+    text: |-
+      Pull the lower arm straight up, and unscrew the nut that holds the upper one. Clear blocked holes with a wooden toothpick, shake out the debris, and rinse.
+  - section: Leaving the dishwasher unused
+    page: 17
+    text: |-
+      Before a long absence, run a rinse, turn off the water under the sink, switch off the breaker, and leave the door ajar. In a room that may freeze, ask a plumber to drain the supply line as well.
+  - section: Troubleshooting
+    page: 19
+    text: |-
+      Symptom: There is a pool of water in the bottom after the cycle.
+      Check: Clean the filter assembly. Run the kitchen waste disposer, because a full one blocks the drain. If a new disposer was just fitted, make sure its knockout plug was removed. Look for a kink in the drain hose under the sink.
+  - section: Troubleshooting
+    page: 19
+    text: |-
+      Symptom: Glasses come out cloudy.
+      Check: Soak one glass in vinegar for five minutes. If it clears, the film is from hard water: add rinse aid and use a little more detergent. If it stays cloudy, the glass is etched and the damage is permanent; use less detergent.
+  - section: Troubleshooting
+    page: 20
+    text: |-
+      Symptom: The dishes are not clean.
+      Check: Clean the filter assembly and the spray arms. Run the hot tap at the sink until it is hot before you start. Keep tall items from stopping the arms.
+  - section: Troubleshooting
+    page: 20
+    text: |-
+      Symptom: The dishwasher will not start.
+      Check: The door is latched. Delay Start is off. The water valve under the sink is open and the breaker is on.
+  - section: Troubleshooting
+    page: 21
+    text: |-
+      Symptom: The dishes are still wet.
+      Check: Turn on Heat Dry, top up the rinse aid, and wait twenty minutes before unloading. Plastic holds less heat than china, so it always dries last.
+codes:
+  - {code: A1 C1, meaning: The tub is filling too slowly., checks: "Open the valve under the sink fully and straighten the supply line.", components: null, page: 23}
+  - {code: A1 C2, meaning: There is too much water in the tub., checks: "Lift the float in the front corner and clear any food stuck beneath it.", components: float switch, page: 23}
+  - {code: A5 C1, meaning: The water is not draining out., checks: "Clean the filter assembly, then check the drain hose and the waste disposer.", components: drain pump, page: 23}
+  - {code: A5 C2, meaning: The spray pressure is too low., checks: "Clean the filter assembly and the spray arms.", components: circulation pump, page: 23}
+  - {code: A7 C1, meaning: The water is not heating., checks: "Run the hot tap before starting. If the code returns, the heater needs testing.", components: heating element, page: 24}
+  - {code: A8 C1, meaning: The door is not latching., checks: "Move any dish or rack that stops the door from closing.", components: door latch, page: 24}
+  - {code: H2O, meaning: No water is reaching the dishwasher., checks: "Open the water valve under the sink.", components: null, page: 24}
+  - {code: H2O, alias: H20, meaning: No water is reaching the dishwasher., checks: "Open the water valve under the sink.", components: null, page: 24}

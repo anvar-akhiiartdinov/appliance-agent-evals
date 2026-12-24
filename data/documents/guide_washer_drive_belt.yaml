@@ -1,0 +1,32 @@
+kind: repair_guide
+title: "PartsHub: How to replace the drive belt on a top-load washer"
+brand: null
+appliance_type: washer
+models: []
+url: https://example.com/partshub/guides/washer-drive-belt
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      A snapped or stretched drive belt leaves the motor running while the basket stands still. Expect to spend 45 minutes. You need a socket set, work gloves and a helper to tip the washer.
+  - section: "Step 1: Disconnect the washer"
+    page: null
+    text: |-
+      Unplug the cord, close the taps, and take off the fill hoses and the drain hose. Keep a bucket nearby.
+  - section: "Step 2: Lay the washer down"
+    page: null
+    text: |-
+      With your helper, tip the washer gently onto its front on a folded blanket. Tape the lid shut first.
+  - section: "Step 3: Remove the old belt"
+    page: null
+    text: |-
+      Note how the belt runs around the motor pulley and the large drive pulley. Loosen the two motor bolts, push the motor inward, and slip the belt off.
+  - section: "Step 4: Fit the new belt"
+    page: null
+    text: |-
+      Loop the new belt around both pulleys. Pull the motor back until the belt gives about half an inch when you press it midway, and tighten the bolts.
+  - section: "Step 5: Stand it up and test"
+    page: null
+    text: |-
+      Turn the drive pulley by hand to see that the belt tracks straight. Raise the washer, reconnect the hoses and cord, and run a spin with no load.
+codes: []

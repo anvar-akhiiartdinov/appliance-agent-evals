@@ -1,0 +1,36 @@
+kind: repair_guide
+title: "PartsHub: How to replace the drive belt on a dryer"
+brand: null
+appliance_type: dryer
+models: []
+url: https://example.com/partshub/guides/dryer-drive-belt
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      If the motor runs and the drum does not, the drive belt has most likely snapped. You need a putty knife, a nut driver and about an hour. Check the idler pulley and drum rollers for wear while the dryer is open.
+  - section: "Step 1: Switch off the power"
+    page: null
+    text: |-
+      Turn off the breaker, pull the plug, and take out the lint screen.
+  - section: "Step 2: Open the cabinet"
+    page: null
+    text: |-
+      Release the top panel with the putty knife and prop it up. Remove the screws inside the front panel, unplug the door switch, and lift the panel away while you support the drum.
+  - section: "Step 3: Remove the old belt"
+    page: null
+    text: |-
+      Reach under the drum, push the idler pulley to one side to loosen the belt, and slide the belt off the motor shaft.
+  - section: "Step 4: Fit the new belt"
+    page: null
+    text: |-
+      Wrap the new belt around the drum with its ribbed side against the metal, along the line that the old one left. Thread it under the idler pulley and over the motor shaft.
+  - section: "Step 5: Turn the drum by hand"
+    page: null
+    text: |-
+      Rotate the drum two full turns. The belt should stay flat and centred.
+  - section: "Step 6: Reassemble and test"
+    page: null
+    text: |-
+      Refit the front panel, connect the door switch, press the top panel down, and restore the power. Run the dryer empty for five minutes.
+codes: []

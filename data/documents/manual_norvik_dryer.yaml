@@ -1,0 +1,61 @@
+kind: manual
+title: "Norvik NED5200 Electric Dryer Owner's Manual (NM-5200-B)"
+brand: Norvik
+appliance_type: dryer
+models: [NED5200GR0]
+url: https://example.com/manuals/norvik-ned5200.pdf
+chunks:
+  - section: Lint screen
+    page: 14
+    text: |-
+      Empty the lint screen after every load. Slide it up and out, roll the lint off with your fingers, and push it back until it clicks. Twice a year, wash it with a drop of dish soap: fabric softener sheets leave a clear coating that blocks air even when no lint is visible.
+  - section: Exhaust duct
+    page: 15
+    text: |-
+      Have the whole duct run cleaned once a year, and sooner if loads start taking longer. Use rigid or semi-rigid metal duct. Never use plastic or foil accordion duct, which sags, collects lint and can burn.
+  - section: Cleaning the drum
+    page: 16
+    text: |-
+      For ink or dye marks, rub the drum with a paste of baking soda and water, wipe it clean with a damp cloth, and tumble a few old rags for ten minutes before drying clothes again.
+  - section: Power supply
+    page: 6
+    text: |-
+      The dryer needs its own 240-volt, 30-amp circuit. Wiring at the terminal block must be done by a qualified electrician. A loose or scorched terminal is a fire hazard: switch off the breaker and do not use the dryer until it has been repaired.
+  - section: Troubleshooting
+    page: 19
+    text: |-
+      Symptom: The drum turns but the air stays cold.
+      Check: The cycle is not set to Air Only. Both halves of the double breaker are on; the motor can run on one half while the heater cannot. The lint screen and duct are clear, since poor airflow can blow the thermal fuse.
+  - section: Troubleshooting
+    page: 19
+    text: |-
+      Symptom: Loads take far too long to dry.
+      Check: Clean the lint screen and the duct. Look at the outside vent while the dryer runs; its flap should open wide. Dry heavy and light fabrics separately.
+  - section: Troubleshooting
+    page: 20
+    text: |-
+      Symptom: The dryer will not start.
+      Check: The door is latched. The control lock is off. The breaker is on. Press and hold Start for a full second.
+  - section: Troubleshooting
+    page: 20
+    text: |-
+      Symptom: The motor runs but the drum stands still.
+      Check: Open the door and turn the drum by hand. If it spins with almost no resistance, the drive belt has probably broken.
+  - section: Troubleshooting
+    page: 21
+    text: |-
+      Symptom: There is a rhythmic thump or squeal.
+      Check: A thump in the first few minutes often comes from drum rollers that sat still and fades as they warm up. A noise that stays for the whole cycle points to a worn drum roller or idler pulley.
+  - section: Troubleshooting
+    page: 21
+    text: |-
+      Symptom: Clothes cling together with static.
+      Check: Stop the load while it is still slightly damp, and keep synthetics apart from cotton. A lower heat setting also helps.
+codes:
+  - {code: A2 C1, meaning: The dryer has been locked out by a stuck Start switch., checks: "Press Start several times to free it, then switch the breaker off and on.", components: null, page: 23}
+  - {code: A3 C1, meaning: The temperature sensor circuit is open., checks: "Switch the breaker off for one minute. If the code returns, the sensor needs replacing.", components: thermistor, page: 23}
+  - {code: A3 C2, meaning: The temperature sensor circuit is shorted., checks: "Switch the breaker off for one minute. If the code returns, the sensor needs replacing.", components: thermistor, page: 23}
+  - {code: A4 C1, meaning: The heater circuit is open because its safety cutoff has blown., checks: "Clean the lint screen and duct first, because blocked airflow is what usually blows it.", components: thermal fuse, page: 23}
+  - {code: A6 C1, meaning: Airflow is restricted., checks: "Clean the lint screen, the duct and the outside vent.", components: null, page: 24}
+  - {code: LOC, meaning: The control lock is on., checks: "Hold the Lock button for three seconds.", components: null, page: 24}
+  - {code: LOC, alias: L0C, meaning: The control lock is on., checks: "Hold the Lock button for three seconds.", components: null, page: 24}

@@ -1,0 +1,36 @@
+kind: repair_guide
+title: "PartsHub: How to replace the suspension rods on a top-load washer"
+brand: null
+appliance_type: washer
+models: []
+url: https://example.com/partshub/guides/washer-suspension-rods
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      Suspension rods hold the tub steady at its four corners. Worn rods let the tub hit the cabinet during the spin, even with a balanced load. Replace all four together. Plan for an hour, and have a putty knife and a helper ready.
+  - section: "Step 1: Unplug the washer"
+    page: null
+    text: |-
+      Pull the plug and close the taps. Take out any laundry so that the tub is as light as possible.
+  - section: "Step 2: Raise the top panel"
+    page: null
+    text: |-
+      Tape the lid shut, release the front clips with the putty knife, and lean the top panel back.
+  - section: "Step 3: Unhook a rod"
+    page: null
+    text: |-
+      Have your helper lift the tub a few inches at one corner. Push the bottom of the rod up out of its cup under the tub, then lift the top end off the cabinet bracket.
+  - section: "Step 4: Fit the new rod"
+    page: null
+    text: |-
+      Seat the top of the new rod in the bracket first, guide the bottom into the cup, and let the tub down slowly. Repeat at the other three corners, one at a time.
+  - section: "Step 5: Check the tub"
+    page: null
+    text: |-
+      Press down on the edge of the tub and let go. It should rise once and settle without bouncing.
+  - section: "Step 6: Close up and test"
+    page: null
+    text: |-
+      Snap the top panel down, plug the washer in, and run a spin with a few towels spread around the basket.
+codes: []

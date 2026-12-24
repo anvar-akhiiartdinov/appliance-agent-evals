@@ -1,0 +1,19 @@
+kind: error_codes
+title: "PartsHub: Calden top-load washer error codes"
+brand: Calden
+appliance_type: washer
+models: [CWF219ANB/XAA]
+url: https://example.com/partshub/error-codes/calden-top-load-washer
+chunks:
+  - {section: Error codes, page: null, text: "dr or dr1 on a Calden top-load washer: the washer cannot pump out its water. A failed drain pump is the usual cause once the filter and hose are known to be clear."}
+  - {section: Error codes, page: null, text: "Fd on a Calden top-load washer: the tub fills too slowly. Suspect the water inlet valve if the taps and hose screens are fine."}
+  - {section: Error codes, page: null, text: "U3 on a Calden top-load washer: the main control board has developed an internal fault and needs replacing."}
+  - {section: Error codes, page: null, text: "Lid on a Calden top-load washer: the lid switch is open. Test the switch before replacing it."}
+  - {section: Error codes, page: null, text: "tH on a Calden top-load washer: the wash water did not reach its set temperature. Look at the hot supply first, then at the wire harness."}
+codes:
+  - {code: dr, meaning: The washer cannot pump out its water., checks: "Clear the pump filter and drain hose, then test the pump.", components: drain pump, page: null}
+  - {code: dr1, meaning: The washer cannot pump out its water., checks: "Clear the pump filter and drain hose, then test the pump.", components: drain pump, page: null}
+  - {code: Fd, meaning: The tub fills too slowly., checks: "Check the taps and hose screens, then test the valve.", components: water inlet valve, page: null}
+  - {code: U3, meaning: Internal fault in the main control board., checks: "Replace the main control board.", components: main control board, page: null}
+  - {code: Lid, meaning: The lid switch is open., checks: "Test the lid switch before replacing it.", components: lid switch, page: null}
+  - {code: tH, meaning: The wash water did not reach its set temperature., checks: "Check the hot water supply, then the wiring.", components: wire harness, page: null}

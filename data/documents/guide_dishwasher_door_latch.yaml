@@ -1,0 +1,32 @@
+kind: repair_guide
+title: "PartsHub: How to replace a dishwasher door latch"
+brand: null
+appliance_type: dishwasher
+models: []
+url: https://example.com/partshub/guides/dishwasher-door-latch
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      A dishwasher will not start unless the door latch closes and signals the control. Replace the latch if it is cracked, loose or no longer clicks. You need a Phillips or Torx screwdriver and about 30 minutes.
+  - section: "Step 1: Switch off the power"
+    page: null
+    text: |-
+      Turn off the dishwasher breaker and check that the control panel is dead.
+  - section: "Step 2: Open the door panel"
+    page: null
+    text: |-
+      Open the door and remove the screws around the inner edge. Hold the outer panel as the last screw comes out, then lower it gently.
+  - section: "Step 3: Remove the old latch"
+    page: null
+    text: |-
+      Unplug the wires from the latch and undo its two screws. Slide the latch out of the top of the door.
+  - section: "Step 4: Fit the new latch"
+    page: null
+    text: |-
+      Slide the new latch in, tighten the screws, and connect the wires as they were. Work the latch with a screwdriver to feel it click, and release it again.
+  - section: "Step 5: Close up and test"
+    page: null
+    text: |-
+      Refit the outer panel, restore the power, and start a rinse. Pull the door handle slightly: the cycle should pause.
+codes: []

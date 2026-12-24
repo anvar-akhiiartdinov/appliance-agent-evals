@@ -1,0 +1,36 @@
+kind: repair_guide
+title: "PartsHub: How to replace a dishwasher drain pump"
+brand: null
+appliance_type: dishwasher
+models: []
+url: https://example.com/partshub/guides/dishwasher-drain-pump
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      A dishwasher that leaves dirty water behind, with a clean filter and a clear hose, probably needs a drain pump. Allow an hour. You need a screwdriver, pliers, a shallow tray and towels.
+  - section: "Step 1: Cut the power and water"
+    page: null
+    text: |-
+      Switch off the dishwasher breaker and close the water valve under the sink. Confirm that the control panel is dead before you go on.
+  - section: "Step 2: Empty the tub"
+    page: null
+    text: |-
+      Take out the lower rack and soak up the standing water with a sponge or towels.
+  - section: "Step 3: Remove the toe panel"
+    page: null
+    text: |-
+      Undo the screws at the bottom front and pull the toe panel away. The drain pump sits low, at the side of the sump.
+  - section: "Step 4: Take out the old pump"
+    page: null
+    text: |-
+      Slide the tray underneath. Unplug the wires, release the hose clamp and pull off the hose. Turn the pump about an eighth of a turn and draw it out of the sump.
+  - section: "Step 5: Fit the new pump"
+    page: null
+    text: |-
+      Wet the new seal with water, push the pump into the sump and twist until it locks. Reconnect the hose, clamp and wires.
+  - section: "Step 6: Test before closing"
+    page: null
+    text: |-
+      Turn the water and power back on and run a rinse. Watch the pump for leaks during the drain, and then refit the toe panel and rack.
+codes: []

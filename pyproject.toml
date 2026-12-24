@@ -1,0 +1,35 @@
+[project]
+name = "appliance-agent-evals"
+version = "0.1.0"
+description = "A Claude tool-use agent for appliance parts and repair questions, with an eval harness"
+authors = [
+    {name = "anvar"}
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pandas (>=3.1.2,<4.0.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)",
+    "anthropic (>=2.16.0,<3.0.0)",
+    "psycopg[binary] (>=3.3.9,<4.0.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "pyyaml (>=6.0.4,<7.0.0)",
+    "sentence-transformers (>=6.3,<7)"
+]
+
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ipykernel (>=7.4.0,<8.0.0)"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "evals"]
+testpaths = ["tests"]
+markers = ["smoke: needs the loaded database in NEON_CONNECT"]

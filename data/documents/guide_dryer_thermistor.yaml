@@ -1,0 +1,32 @@
+kind: repair_guide
+title: "PartsHub: How to replace a dryer thermistor"
+brand: null
+appliance_type: dryer
+models: []
+url: https://example.com/partshub/guides/dryer-thermistor
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      The thermistor measures the temperature of the air leaving the drum. A bad one makes the dryer run too hot, too cool or stop with a sensor code. Set aside 40 minutes. You need a nut driver, a screwdriver and a multimeter.
+  - section: "Step 1: Switch off the power"
+    page: null
+    text: |-
+      Turn off the double breaker for the dryer and pull the plug. A dryer circuit carries 240 volts, so do both.
+  - section: "Step 2: Open the dryer"
+    page: null
+    text: |-
+      Remove the lint screen and the screws beneath it. On most dryers the front panel then lifts away and exposes the blower housing.
+  - section: "Step 3: Find and test the sensor"
+    page: null
+    text: |-
+      Look for a small two-wire part on the blower housing. Pull off its connector and measure its resistance at room temperature. An open or zero reading means that it has failed.
+  - section: "Step 4: Swap the thermistor"
+    page: null
+    text: |-
+      Undo the single screw, take the old sensor out, and fix the new one in the same hole. Push the connector on until it is snug.
+  - section: "Step 5: Reassemble and test"
+    page: null
+    text: |-
+      Refit the front panel and lint screen, restore the power, and run a timed cycle for ten minutes. The air at the vent should be warm and steady.
+codes: []

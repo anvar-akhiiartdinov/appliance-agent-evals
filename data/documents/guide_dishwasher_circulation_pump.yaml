@@ -1,0 +1,36 @@
+kind: repair_guide
+title: "PartsHub: How to replace a dishwasher circulation pump"
+brand: null
+appliance_type: dishwasher
+models: []
+url: https://example.com/partshub/guides/dishwasher-circulation-pump
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      The circulation pump drives water through the spray arms. If it fails, the tub fills but you hear no spray and the dishes stay dirty. This is a longer job, about two hours, because the dishwasher has to come out. Get a helper, a screwdriver, a wrench and towels.
+  - section: "Step 1: Cut the power and water"
+    page: null
+    text: |-
+      Switch off the breaker and close the water valve under the sink. Check that the control panel is dead.
+  - section: "Step 2: Disconnect the dishwasher"
+    page: null
+    text: |-
+      Remove the toe panel. Undo the supply line and the drain hose over a tray, and disconnect the power lead.
+  - section: "Step 3: Pull the dishwasher out"
+    page: null
+    text: |-
+      Remove the screws that fix it to the worktop, lower the front legs, and slide it forward onto a blanket. Lay it on its back with your helper.
+  - section: "Step 4: Take out the old pump"
+    page: null
+    text: |-
+      Unplug the pump, loosen the clamps on both sides, and free the rubber mount. Lift the pump away from the sump.
+  - section: "Step 5: Fit the new pump"
+    page: null
+    text: |-
+      Set the new pump in the rubber mount, connect it to the sump, tighten both clamps and plug it in.
+  - section: "Step 6: Put it back and test"
+    page: null
+    text: |-
+      Stand the dishwasher up, slide it in, and reconnect the water, drain and power. Level it, fix it to the worktop, and run a short cycle while you check for leaks.
+codes: []

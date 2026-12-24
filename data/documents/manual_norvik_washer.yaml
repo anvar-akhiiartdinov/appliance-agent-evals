@@ -1,0 +1,70 @@
+kind: manual
+title: "Norvik NVW4510 Top-Load Washer Owner's Manual (NM-4510-A)"
+brand: Norvik
+appliance_type: washer
+models: [NVW4510SW0, NVW4510SW1]
+url: https://example.com/manuals/norvik-nvw4510.pdf
+chunks:
+  - section: Status lights
+    page: 9
+    text: |-
+      This washer has no code display. It reports trouble through the three lights on the console. Lid light blinking: the lid was raised mid-cycle; lower it and press Start. Spin light blinking: the washer gave up on a spin because the load was lopsided. All three lights blinking together: cut the power at the breaker for two minutes, then try again.
+  - section: Loading the basket
+    page: 11
+    text: |-
+      Drop items in loosely around the outer edge and leave the centre open. The highest garment should sit below the top row of basket holes. One heavy item, such as a bath mat, pulls the basket to one side; add two or three towels to even it out.
+  - section: Choosing detergent
+    page: 12
+    text: |-
+      Pick a low-foam detergent and measure it for the size of the load. Too much detergent leaves a film on fabric and can trap water in the load during the spin.
+  - section: Cleaning the basket
+    page: 20
+    text: |-
+      Once a month, run the hottest cycle with an empty basket and a cup of washer cleaner. Prop the lid open for a few hours afterwards so the tub can dry. This is the best cure for a musty smell.
+  - section: Cleaning the console and cabinet
+    page: 20
+    text: |-
+      Use a soft cloth with a little dish soap on painted panels. Keep scouring pads, bleach sprays and solvents away from the console, because they cloud the printing.
+  - section: Fill hoses
+    page: 21
+    text: |-
+      Look over both fill hoses twice a year for bulges, cracks or damp fittings. Swap them for new ones every four years, even if they still look sound.
+  - section: Winter storage
+    page: 22
+    text: |-
+      If the washer will sit in an unheated room, close both taps, empty the fill hoses into a bucket, and run a short drain and spin to clear the tub. Unplug the washer and leave the lid up so the tub can air out.
+  - section: Troubleshooting
+    page: 24
+    text: |-
+      Symptom: The washer does nothing when you press Start.
+      Check: The lid is fully down. The cord is seated in the outlet. The breaker has not tripped. Both taps are open. If the lid is down and the Lid light still blinks, the lid switch may have failed.
+  - section: Troubleshooting
+    page: 24
+    text: |-
+      Symptom: Water stays in the tub and the washer will not empty.
+      Check: The drain hose is not pinched behind the cabinet. The end of the hose sits no more than 7 feet above the floor. The standpipe is clear. Lint has not packed the hose where it meets the wall.
+  - section: Troubleshooting
+    page: 25
+    text: |-
+      Symptom: Laundry is still dripping wet at the end of the cycle.
+      Check: The cycle suits the fabric; Hand Wash and Delicate use a slow spin, so choose Normal or Heavy for towels and denim. The load is balanced; spread the items evenly around the basket and run Spin Only.
+  - section: Troubleshooting
+    page: 25
+    text: |-
+      Symptom: The washer bangs or creeps across the floor.
+      Check: All four leveling legs touch the floor and their lock nuts are tight. The load is not bunched on one side. If a level, balanced washer still bangs, a suspension rod may be worn.
+  - section: Troubleshooting
+    page: 26
+    text: |-
+      Symptom: The tub fills very slowly.
+      Check: Both taps are open all the way. The fill hoses have no kinks. The small mesh screens inside the hose ends are free of grit; rinse them under a tap.
+  - section: Troubleshooting
+    page: 26
+    text: |-
+      Symptom: The motor runs but the basket does not turn.
+      Check: Empty the basket and try a spin with no load. If the motor hums and the basket stays still, the drive belt may have snapped or slipped off its pulley.
+  - section: Normal sounds
+    page: 27
+    text: |-
+      A click as the lid switch engages, a short whirr while the washer weighs the load, and a gurgle near the end of the drain are all part of normal operation.
+codes: []

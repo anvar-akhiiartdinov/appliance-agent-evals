@@ -1,0 +1,36 @@
+kind: repair_guide
+title: "PartsHub: How to replace the thermal fuse in an electric dryer"
+brand: null
+appliance_type: dryer
+models: []
+url: https://example.com/partshub/guides/dryer-thermal-fuse
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      A thermal fuse blows once, when the dryer gets too hot, and cannot be reset. Something made it blow, most often a clogged duct, so fix that too or the new fuse will not last. The job takes 30 to 45 minutes with a nut driver and a multimeter.
+  - section: "Step 1: Switch off the power"
+    page: null
+    text: |-
+      Turn off the double breaker for the dryer and unplug the cord.
+  - section: "Step 2: Remove the rear panel"
+    page: null
+    text: |-
+      Slide the dryer forward and loosen the duct clamp. Take out the screws around the rear panel and set the panel aside.
+  - section: "Step 3: Test the fuse"
+    page: null
+    text: |-
+      The fuse is a thin white strip with two wires, mounted on the heater housing or exhaust duct. Pull off the wires and check it for continuity. No continuity means it has blown.
+  - section: "Step 4: Swap the fuse"
+    page: null
+    text: |-
+      Unscrew the old fuse, mount the new one in the same spot, and push the two wires on. Either wire can go on either end.
+  - section: "Step 5: Clean the airway"
+    page: null
+    text: |-
+      Vacuum the lint from inside the cabinet, and clean the whole duct as far as the outside vent.
+  - section: "Step 6: Reassemble and test"
+    page: null
+    text: |-
+      Refit the rear panel and duct, restore the power, and check that the air at the vent warms up within a few minutes.
+codes: []

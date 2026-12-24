@@ -1,0 +1,54 @@
+kind: manual
+title: "Calden CDV40K3000 Electric Dryer User Guide (CG-3000-05)"
+brand: Calden
+appliance_type: dryer
+models: [CDV40K3000W, CDV40K3000V]
+url: https://example.com/manuals/calden-cdv40k3000.pdf
+chunks:
+  - section: Looking after the lint screen
+    page: 12
+    text: |-
+      The lint screen sits in the door opening. Pull it out before each load, fold it open, and peel the lint away in one piece. If the "Air" light comes on during a cycle, stop and clean the screen before you carry on.
+  - section: Looking after the vent
+    page: 13
+    text: |-
+      Once a year, disconnect the duct from the back of the dryer and vacuum both the duct and the opening. Keep the duct under 35 feet, and take off 5 feet for every elbow.
+  - section: Moisture sensor bars
+    page: 13
+    text: |-
+      Two metal bars inside the drum opening feel how damp the clothes are. Wipe them each month with a cloth dipped in white vinegar. Dirty bars make Sensor Dry stop early.
+  - section: Cleaning the door and seal
+    page: 14
+    text: |-
+      Wipe the inside of the door and the seal around the opening with a barely damp cloth. Lint left on the seal lets warm air escape and wears out the felt.
+  - section: Problem solving
+    page: 17
+    text: |-
+      Symptom: The dryer runs without heating.
+      Check: Eco Air is off. The breaker for the dryer has not half-tripped; push it fully off and then on. If the breaker is fine, the thermal fuse or heating element may have failed.
+  - section: Problem solving
+    page: 17
+    text: |-
+      Symptom: Clothes are still damp when Sensor Dry ends.
+      Check: Clean the moisture sensor bars. Choose a higher dryness level. Do not run Sensor Dry with only one or two items, which may never touch the bars.
+  - section: Problem solving
+    page: 18
+    text: |-
+      Symptom: The dryer stops in the middle of a cycle.
+      Check: The motor shuts itself off when it overheats. Let it rest for 45 minutes, clean the lint screen and vent, and try a smaller load.
+  - section: Problem solving
+    page: 18
+    text: |-
+      Symptom: There is a burning smell.
+      Check: Stop the dryer at once and switch off its breaker. Do not run it again until the lint inside the cabinet and duct has been cleared by a technician.
+  - section: Problem solving
+    page: 19
+    text: |-
+      Symptom: Clothes come out badly creased.
+      Check: Take the load out as soon as the cycle ends, or turn on Anti-Crease, which tumbles without heat for up to an hour. Fill the drum no more than half full.
+codes:
+  - {code: tS1, meaning: The exhaust temperature sensor is not responding., checks: "Unplug the dryer for five minutes. If the code is still there, have the sensor replaced.", components: thermistor, page: 21}
+  - {code: tS2, meaning: The exhaust temperature sensor is reading far too hot., checks: "Let the dryer cool and clear the vent. If the code is still there, have the sensor replaced.", components: thermistor, page: 21}
+  - {code: dO, meaning: The door is open or the dryer cannot tell that it is closed., checks: "Shut the door and check that the catch is not bent.", components: door switch, page: 21}
+  - {code: dO, alias: d0, meaning: The door is open or the dryer cannot tell that it is closed., checks: "Shut the door and check that the catch is not bent.", components: door switch, page: 21}
+  - {code: Air, meaning: Airflow through the vent is weak., checks: "Clean the lint screen and the duct.", components: null, page: 21}

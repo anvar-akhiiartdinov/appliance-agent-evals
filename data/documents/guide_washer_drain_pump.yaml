@@ -1,0 +1,36 @@
+kind: repair_guide
+title: "PartsHub: How to replace the drain pump in a top-load washer"
+brand: null
+appliance_type: washer
+models: []
+url: https://example.com/partshub/guides/washer-drain-pump
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      A washer that hums at the end of the wash but keeps its water often has a worn or jammed drain pump. Clear the pump filter and drain hose before you buy a part. Allow about an hour. You need a nut driver, pliers, a shallow tray and old towels. The layout differs between models, so take photos as you go.
+  - section: "Step 1: Cut the power and water"
+    page: null
+    text: |-
+      Unplug the washer and close both taps. Do not work on a washer that is only switched off at the console.
+  - section: "Step 2: Empty the tub"
+    page: null
+    text: |-
+      Lower the end of the drain hose into a bucket and let the water run out. Scoop out what is left with a cup.
+  - section: "Step 3: Open the front panel"
+    page: null
+    text: |-
+      Remove the two screws along the bottom edge of the front panel. Swing the panel out and lift it off its upper clips.
+  - section: "Step 4: Take out the old pump"
+    page: null
+    text: |-
+      Put the tray under the pump. Pinch each hose clamp with pliers, slide it back, and pull off the two hoses. Unplug the wire connector, undo the three mounting screws, and lift the pump out.
+  - section: "Step 5: Fit the new pump"
+    page: null
+    text: |-
+      Screw the new pump to its mount. Push on both hoses, move the clamps back over the joints, and plug in the connector.
+  - section: "Step 6: Close up and test"
+    page: null
+    text: |-
+      Refit the front panel, restore the water and power, and run a short cycle with an empty tub. Look underneath for drips while it drains.
+codes: []

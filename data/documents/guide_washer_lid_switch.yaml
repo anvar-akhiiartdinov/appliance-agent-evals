@@ -1,0 +1,32 @@
+kind: repair_guide
+title: "PartsHub: How to replace the lid switch on a top-load washer"
+brand: null
+appliance_type: washer
+models: []
+url: https://example.com/partshub/guides/washer-lid-switch
+chunks:
+  - section: "Overview"
+    page: null
+    text: |-
+      The lid switch tells the washer that the lid is down. When it fails, the washer may fill but never spin. The job takes about half an hour with a Phillips screwdriver, a putty knife and a multimeter.
+  - section: "Step 1: Unplug the washer"
+    page: null
+    text: |-
+      Pull the plug from the wall and move the washer far enough out to reach the back.
+  - section: "Step 2: Raise the top panel"
+    page: null
+    text: |-
+      Tape the lid shut. Slide the putty knife under the front edge of the top panel to release the two spring clips, then tilt the panel back against the wall.
+  - section: "Step 3: Test the old switch"
+    page: null
+    text: |-
+      Disconnect the switch and set the multimeter to continuity. It should beep when you press the plunger. If it does, the switch is good and the fault lies elsewhere.
+  - section: "Step 4: Swap the switch"
+    page: null
+    text: |-
+      Undo the two screws that hold the switch, lift it off, and fit the new one in the same position. Connect the plug and check that the wires clear the tub.
+  - section: "Step 5: Close up and test"
+    page: null
+    text: |-
+      Press the top panel down until both clips snap in. Remove the tape, plug the washer in, and run Spin Only. The basket should stop soon after you raise the lid.
+codes: []

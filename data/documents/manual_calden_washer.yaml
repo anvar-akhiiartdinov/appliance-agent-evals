@@ -1,0 +1,73 @@
+kind: manual
+title: "Calden CWF219 Top-Load Washer User Guide (CG-219-02)"
+brand: Calden
+appliance_type: washer
+models: [CWF219ANB/XAA]
+url: https://example.com/manuals/calden-cwf219.pdf
+chunks:
+  - section: Cleaning the pump filter
+    page: 18
+    text: |-
+      Clean the pump filter every two months, or as soon as the display shows "dr". Turn the washer off and set a shallow tray under the small hatch at the front, low on the right. Open the hatch, let the water run out, and unscrew the filter counter-clockwise. Pick out coins, hair and lint, rinse the filter, and screw it back until it stops.
+  - section: Cleaning the dispenser
+    page: 19
+    text: |-
+      Lift the detergent tray straight up and out. Soak it in warm water for ten minutes, brush the corners with an old toothbrush, and drop it back into its slot.
+  - section: Cleaning the tub
+    page: 19
+    text: |-
+      Run Tub Care once every thirty washes. Leave the tub empty and add no detergent. Wipe the underside of the lid afterwards, where residue tends to collect.
+  - section: Cleaning the outside
+    page: 20
+    text: |-
+      Wipe spills from the top panel straight away, since bleach and stain removers mark the finish. A damp microfibre cloth is enough for everything else.
+  - section: If the washer freezes
+    page: 21
+    text: |-
+      Do not start a frozen washer. Warm the room, pour two litres of lukewarm water into the tub, wait half an hour, and then run a drain. Check the inlet hose for splits before the next wash.
+  - section: Child lock
+    page: 13
+    text: |-
+      Hold Temp and Spin together for four seconds to lock the buttons, and do the same to release them. While the lock is on, the display shows "CL" and only the power button works.
+  - section: Problem solving
+    page: 23
+    text: |-
+      Symptom: The washer will not start.
+      Check: The lid is shut. The child lock is off. The washer is plugged into a live outlet and the taps are open.
+  - section: Problem solving
+    page: 23
+    text: |-
+      Symptom: Water is left in the tub after the cycle.
+      Check: Clean the pump filter. Straighten the drain hose. Listen during the drain step: a pump that hums without moving water is blocked or worn out.
+  - section: Problem solving
+    page: 24
+    text: |-
+      Symptom: The washer shakes hard during the spin.
+      Check: Rearrange the load. Remove the shipping bolts if the washer is new. Adjust the leveling legs until the cabinet no longer rocks when you press on opposite corners.
+  - section: Problem solving
+    page: 24
+    text: |-
+      Symptom: There is foam in the tub when the cycle ends.
+      Check: Use less detergent, and only the low-foam kind. Run Rinse and Spin with no detergent to clear what is left.
+  - section: Problem solving
+    page: 25
+    text: |-
+      Symptom: The water is the wrong temperature.
+      Check: The hot hose is on the hot tap and the cold hose is on the cold one. Let the hot tap at the nearest sink run until it is warm before you start a hot wash.
+  - section: Problem solving
+    page: 25
+    text: |-
+      Symptom: Water is leaking onto the floor.
+      Check: Tighten the inlet hose at both ends. Make sure the drain hose is pushed at least six inches into the standpipe. Confirm that the pump filter is screwed in fully.
+codes:
+  - {code: dr, meaning: The tub did not empty in time., checks: "Clean the pump filter, then look for a kinked or blocked drain hose.", components: drain pump, page: 27}
+  - {code: Fd, meaning: Water is entering the tub too slowly., checks: "Open both taps fully and rinse the mesh screens in the inlet hose ends.", components: water inlet valve, page: 27}
+  - {code: Ub, meaning: The spin was stopped because the load is off balance., checks: "Spread the load around the tub and restart the spin.", components: null, page: 27}
+  - {code: Lid, meaning: The lid is open or the washer cannot tell that it is closed., checks: "Close the lid firmly and clear anything caught under its edge.", components: lid switch, page: 27}
+  - {code: Su, meaning: Too much foam was found in the tub., checks: "Wait for the foam to settle, then run Rinse and Spin. Use less detergent next time.", components: null, page: 27}
+  - {code: Su, alias: 5u, meaning: Too much foam was found in the tub., checks: "Wait for the foam to settle, then run Rinse and Spin. Use less detergent next time.", components: null, page: 27}
+  - {code: P2, meaning: The water level reading makes no sense., checks: "Turn the washer off for five minutes. If the code comes back, arrange service.", components: pressure switch, page: 28}
+  - {code: U3, meaning: The supply voltage is too high or too low., checks: "Plug the washer straight into a wall outlet, without an extension cord, and restart the cycle. Call for service if the code comes back.", components: null, page: 28}
+  - {code: r5, meaning: The motor is not turning at the speed it should., checks: "Take out part of the load and restart the cycle.", components: drive motor, page: 28}
+  - {code: bt, meaning: A button on the console is stuck down., checks: "Press each button once to free it.", components: button set, page: 28}
+  - {code: CL, meaning: The child lock is on., checks: "Hold Temp and Spin together for four seconds.", components: null, page: 28}
