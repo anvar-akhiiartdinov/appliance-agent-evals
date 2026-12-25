@@ -66,7 +66,7 @@ LOOKUP_ERROR_CODE = {
             "brand": BRAND,
             "code": {
                 "type": "string",
-                "description": "The code as the user read it from the display, e.g. 'F5 E2' or 'nd'.",
+                "description": "The code as the user read it from the display, e.g. 'A5 C1' or 'dr'.",
             },
         },
         "required": ["model_number", "code"],

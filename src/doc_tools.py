@@ -5,7 +5,7 @@ Schema: data/rag_schema.sql
 
 Search is hybrid: chunks are ranked by embedding similarity and by keyword, and the
 two rankings are merged. Error codes are never searched by similarity, because
-'F5 E2' and 'F5 E3' embed almost the same; they are matched exactly on code_key().
+'A5 C1' and 'A5 C2' embed almost the same; they are matched exactly on code_key().
 
 Every result carries the document title, page and URL so the answer can cite them.
 """
@@ -18,7 +18,7 @@ from postgres_tools import ToolInputError, _resolve_model
 TOP_K = 5
 RRF_K = 60  # usual constant for reciprocal rank fusion; damps the lead of rank 1
 
-# Keywords break ties and catch exact terms ('FLOW SENSE'). At full weight they hurt:
+# Keywords break ties and catch exact terms ('Spin Only'). At full weight they hurt:
 # common words such as 'spin' pulled weak matches above the right chunk.
 KEYWORD_WEIGHT = 0.1
 
@@ -84,7 +84,7 @@ ORDER BY e.id
 # --------------------------------------------------------------------------- helpers
 
 def code_key(code: str) -> str:
-    """'f5 e2', 'F5E2' and 'F05 E02' -> 'F5E2'. The loader stores codes in the same form."""
+    """'a5 c1', 'A5C1' and 'A05 C01' -> 'A5C1'. The loader stores codes in the same form."""
     key = re.sub(r"[^A-Z0-9]", "", code.upper())
     return re.sub(r"(?<=[A-Z])0+(?=[0-9])", "", key)
 

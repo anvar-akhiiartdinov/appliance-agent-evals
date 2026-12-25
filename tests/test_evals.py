@@ -1,10 +1,12 @@
 import json
 from pathlib import Path
+from types import SimpleNamespace
+
 import pytest
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "evals"))
-from judge import convert_to_content
+from judge import convert_to_content, judge_call
 from summarize import p90, score_case
 
 ROW = {
@@ -27,6 +29,23 @@ def test_judge_sees_tool_results_and_keeps_background_apart():
     assert "<rubric_notes>must say X</rubric_notes>" in content
     assert "<background>Y is context</background>" in content
     assert '<tool_results>find_model({"model_number": "XY100"}) -> {"status":"found"}</tool_results>' in content
+
+
+def test_behavior_label_is_blind_to_the_expected_label():
+    sent = []
+
+    def create(**kwargs):
+        sent.append(kwargs["system"] + kwargs["messages"][0]["content"])
+        verdict = [{"explanation": "", "correctness": 2}, {"behavior_explanation": "", "behavior": "not_found"}][len(sent) - 1]
+        return SimpleNamespace(
+            content=[SimpleNamespace(type="text", text=json.dumps(verdict))], stop_reason="end_turn",
+            usage=SimpleNamespace(input_tokens=1, output_tokens=1, cache_read_input_tokens=0, cache_creation_input_tokens=0))
+
+    case = {"question": "q", "expected_behavior": "ask_clarification", "rubric_notes": "should ask for the suffix"}
+    run = judge_call(SimpleNamespace(messages=SimpleNamespace(create=create)), case, "a", [])
+    assert "<expected_behavior>" not in sent[1] and "should ask for the suffix" not in sent[1]
+    assert json.loads(run.answer)["behavior"] == "not_found" and json.loads(run.answer)["correctness"] == 2
+    assert run.usage.input_tokens == 2
 
 
 def test_case_passes_despite_an_extra_tool_call():

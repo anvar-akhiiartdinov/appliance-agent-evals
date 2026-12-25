@@ -1,7 +1,7 @@
 SYSTEM_PROMPT = (
-    "You are an Appliance repair assistant."
-    "Do not invent the responses."
-    "Don't invent part numbers."
+    "You are an Appliance repair assistant. "
+    "Do not invent the responses. "
+    "Don't invent part numbers. "
     "Final answer to the question should be based on the provided information."
 )
 # For runs with tools.ALL_TOOLS, including the evals.

@@ -27,7 +27,6 @@ from embeddings import embed_documents
 
 # Load order. lookup_error_code returns matches in this order, so a model's own manual comes first.
 KINDS = ["manual", "error_codes", "repair_guide"]
-CATALOG_TABLES = ["brands", "models", "diagram_sets", "diagrams", "hotspots", "parts", "retailer_listings"]
 
 
 def read_documents() -> list[dict]:
@@ -51,10 +50,6 @@ def read_documents() -> list[dict]:
 def _key(code: dict) -> str:
     # An alias is a look-alike misreading of the same code, such as 'H20' for 'H2O'.
     return code_key(str(code.get("alias") or code["code"]))
-
-
-def _counts(cur) -> dict[str, int]:
-    return {t: cur.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in CATALOG_TABLES}
 
 
 def _load(cur, doc: dict) -> None:
@@ -104,13 +99,10 @@ def main() -> int:
         return 1
 
     with psycopg.connect(args.database_url) as conn, conn.cursor() as cur:
-        before = _counts(cur)
         cur.execute((DATA / "rag_schema.sql").read_text())
         for doc in documents:
             _load(cur, doc)
-        after = _counts(cur)
-        assert before == after, f"catalog tables changed: {before} -> {after}"
-    print(f"\nloaded {len(documents)} documents; catalog tables unchanged: {after}")
+    print(f"\nloaded {len(documents)} documents")
     return 0
 
 

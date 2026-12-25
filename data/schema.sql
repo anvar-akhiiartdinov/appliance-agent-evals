@@ -35,8 +35,7 @@ CREATE TABLE IF NOT EXISTS parts (
     superseded_by_part_id INTEGER REFERENCES parts(id) -- set when the number was replaced
 );
 
--- Which part each callout on a diagram points at. Positions are not stored
--- here: the detector's hotspot files in object storage carry them.
+-- Which part each callout on a diagram points at.
 CREATE TABLE IF NOT EXISTS hotspots (
     id             SERIAL PRIMARY KEY,
     diagram_id     TEXT NOT NULL REFERENCES diagrams(id),
@@ -48,7 +47,7 @@ CREATE TABLE IF NOT EXISTS hotspots (
 CREATE TABLE IF NOT EXISTS retailer_listings (
     id                  SERIAL PRIMARY KEY,
     part_id             INTEGER NOT NULL REFERENCES parts(id),
-    retailer            TEXT NOT NULL,                -- the Worker reads one retailer, set by RETAILER
+    retailer            TEXT NOT NULL,                -- load_db.py --retailer, 'partshub' by default
     price               NUMERIC(10,2),
     availability_status TEXT,                         -- kept in the retailer's own vocabulary
     listing_url         TEXT,

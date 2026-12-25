@@ -15,13 +15,11 @@ so the answer can cite where each part number and price came from.
 """
 
 import json
-import os
 import re
 from datetime import datetime
 from decimal import Decimal
 
 import psycopg
-from psycopg.rows import dict_row
 
 SEARCH_LIMIT = 10
 CHAIN_MAX_DEPTH = 10
@@ -29,34 +27,29 @@ CHAIN_MAX_DEPTH = 10
 # Repair words -> catalog words.
 SYNONYMS = {
     "pump": ["drain pump", "pump"],
-    "lid switch": ["lid lock", "lid switch"],
-    "door switch": ["door lock", "lid lock", "door switch"],
-    "door lock": ["door lock", "lid lock"],
-    "control board": ["control board", "main control", "main board", "electronic control", "pcb", "machine control"],
+    "lid switch": ["lid switch"],
+    "door switch": ["door switch"],
+    "control board": ["control board", "main control"],
     "board": ["control board", "main control", "board"],
-    "pcb": ["control board", "main board", "pcb"],
-    "modem": ["control board", "wifi module"],
-    "display": ["display", "user interface", "control board"],
-    "suspension": ["suspension rod", "spring", "damper", "shock absorber"],
-    "shocks": ["suspension rod", "shock absorber", "damper"],
-    "inlet valve": ["water inlet valve", "inlet valve", "water valve"],
-    "water valve": ["water inlet valve", "water valve"],
-    "flowmeter": ["flow meter", "water valve"],
-    "agitator": ["washplate", "agitator", "impeller"],
-    "impeller": ["washplate", "impeller", "agitator"],
-    "speed sensor": ["speed sensor", "hall sensor"],
-    "belt": ["drive belt", "drum belt", "belt"],
-    "thermistor": ["thermistor", "temperature sensor"],
-    "wiring": ["wire harness", "wiring harness"],
+    "pcb": ["control board"],
+    "modem": ["control board"],
+    "display": ["user interface", "control board"],
+    "suspension": ["suspension rod", "spring", "shock absorber"],
+    "shocks": ["suspension rod", "shock absorber"],
+    "inlet valve": ["water inlet valve", "inlet valve"],
+    "water valve": ["water inlet valve"],
+    "belt": ["drive belt", "belt"],
+    "thermistor": ["thermistor"],
+    "wiring": ["wire harness"],
     "wire": ["wire harness"],
     "icemaker": ["ice maker"],
     "condensor": ["condenser"],
     "fuse": ["thermal fuse", "fuse"],
-    "pantry": ["deli drawer", "pantry drawer"],
+    "pantry": ["deli drawer"],
     "crisper": ["crisper drawer", "crisper"],
-    "door gasket": ["door gasket", "door boot", "door seal", "tub gasket"],
-    "door boot": ["door boot", "door gasket", "door seal"],
-    "door seal": ["door seal", "door gasket", "door boot"],
+    "door gasket": ["door gasket"],
+    "door boot": ["door gasket"],
+    "door seal": ["door gasket"],
 }
 
 # Single words too common to rank on by themselves.

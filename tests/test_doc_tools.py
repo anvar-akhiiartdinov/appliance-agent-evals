@@ -4,10 +4,10 @@ from doc_tools import _keywords, code_key, merge_rankings, search_repair_guides
 
 
 @pytest.mark.parametrize("typed, key", [
-    ("F5 E2", "F5E2"), ("f5e2", "F5E2"), ("F05 E02", "F5E2"), ("F-5/E-2", "F5E2"),
+    ("A5 C1", "A5C1"), ("a5c1", "A5C1"), ("A05 C01", "A5C1"), ("A-5/C-1", "A5C1"),
     ("H2O", "H2O"), ("H20", "H20"),   # letter O and zero stay different; the loader stores both
     ("L0", "L0"), ("0E", "0E"),       # a lone or leading zero is part of the code
-    ("F10", "F10"), ("nd", "ND"), (" -- ", ""),
+    ("F10", "F10"), ("dr", "DR"), (" -- ", ""),
 ])
 def test_code_key(typed, key):
     assert code_key(typed) == key

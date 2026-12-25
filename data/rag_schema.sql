@@ -13,7 +13,6 @@ CREATE TABLE IF NOT EXISTS documents (
     brand_id       INTEGER REFERENCES brands(id),     -- NULL: applies to any brand
     appliance_type TEXT NOT NULL,                     -- 'washer', 'dryer', 'dishwasher'
     source_url     TEXT UNIQUE NOT NULL,
-    video_url      TEXT,
     sha256         TEXT NOT NULL,                     -- of the source file
     loaded_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -39,13 +38,13 @@ CREATE TABLE IF NOT EXISTS doc_chunks (
     UNIQUE (document_id, position)
 );
 
--- Codes are looked up exactly, never by similarity: 'F5 E2' and 'F5 E3' embed
--- almost the same. A look-alike spelling ('5E' for 'SE') gets its own row.
+-- Codes are looked up exactly, never by similarity: 'A5 C1' and 'A5 C2' embed
+-- almost the same. A look-alike spelling ('H20' for 'H2O') gets its own row.
 CREATE TABLE IF NOT EXISTS error_codes (
     id          SERIAL PRIMARY KEY,
     document_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
-    code        TEXT NOT NULL,                        -- as the display shows it: 'F5 E2'
-    code_key    TEXT NOT NULL,                        -- normalized: 'F5E2'
+    code        TEXT NOT NULL,                        -- as the display shows it: 'A5 C1'
+    code_key    TEXT NOT NULL,                        -- normalized: 'A5C1'
     meaning     TEXT NOT NULL,
     checks      TEXT,
     components  TEXT,                                 -- likely failed parts, in words

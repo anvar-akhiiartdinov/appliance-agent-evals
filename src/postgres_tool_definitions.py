@@ -21,7 +21,7 @@ FIND_MODEL = {
         "named a brand, ask the user which brand they have instead of guessing. "
         "An empty result means the model is not in the catalog: say so, and do not "
         "invent parts for it. Returns status ('found', 'ambiguous' or 'not_found') "
-        "and matches with model_id, brand, model_number and model_url."
+        "and matches with model_id, brand and model_number."
     ),
     "strict": True,
     "input_schema": {

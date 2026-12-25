@@ -17,13 +17,12 @@ def run_tool_loop(
     model: str = MODEL_DEFAULT,
     max_turns: int = 8,
     max_tokens: int = 2048,
-    history: list | None = None
-):  
+):
     agent_run = AgentRun(
         model=model, 
         traces=[{"type": "input", "content": user_msg}],
     )
-    messages = list(history or []) + [{"role": "user", "content": user_msg}]
+    messages = [{"role": "user", "content": user_msg}]
     tic = time.time()
     for turn in range(max_turns):
         resp = client_ant.messages.create(
@@ -67,7 +66,7 @@ def run_tool_loop(
                     }
                 )
             except Exception as e:
-                result, is_err = {"error": str(e)}, True
+                result, is_err = json.dumps({"error": str(e)}), True
                 tic, toc = 0, 0
 
             agent_run.traces.append(
@@ -85,7 +84,7 @@ def run_tool_loop(
                 {
                     "type": "tool_result",
                     "tool_use_id": block.id,
-                    "content": json.dumps(result, default=str),
+                    "content": result,  # already JSON
                     "is_error": is_err
                 }
             )

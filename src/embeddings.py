@@ -6,7 +6,6 @@ Both sides must use the same model and settings, or the vectors can't be compare
 from functools import lru_cache
 
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
-EMBED_DIM = 384  # must match doc_chunks.embedding
 
 # bge is trained with this prefix on questions only, never on the documents.
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
