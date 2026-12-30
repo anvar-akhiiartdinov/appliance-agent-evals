@@ -4,8 +4,8 @@ A Claude agent that answers appliance parts and repair questions, and the eval h
 
 - **Agent:** a hand-written tool-use loop in Python, with eight tools over Postgres and pgvector.
 - **Evals:** 25 cases, 19 with gold answers from SQL, graded by code checks and an LLM judge.
-- **Data:** synthetic. The brands, parts, prices, manuals and repair guides are invented. Three Calden
-  model numbers are real Samsung model numbers with a C in front.
+- **Data:** synthetic. The brands, parts, prices, manuals and repair guides are invented. Three
+  model numbers are adapted from real ones.
 
 ## Results
 
